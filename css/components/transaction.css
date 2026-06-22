@@ -1,0 +1,194 @@
+/* Transaction and Banking Dashboard Styles */
+
+/* User Banner */
+.user-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  padding: 20px 30px;
+  margin-bottom: 30px;
+  box-shadow: var(--shadow-sm);
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: var(--font-size-md);
+  font-weight: 700;
+}
+
+.user-avatar-small {
+  font-size: 2.2rem;
+}
+
+.user-balance {
+  text-align: right;
+}
+
+.balance-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.balance-amount {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Step Wizard Navigation Header */
+.step-header {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 25px;
+  background-color: hsl(142, 70%, 95%);
+  padding: 10px 20px;
+  border-radius: var(--border-radius-sm);
+  display: inline-block;
+}
+
+body.high-contrast .step-header {
+  background-color: #121212;
+  color: #ffff00;
+  border: 1px solid #fff;
+}
+
+/* Transaction options list */
+.transaction-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 30px;
+  border: 3px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  background-color: var(--color-surface);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: var(--font-size-md);
+  font-weight: 700;
+}
+
+.menu-item:hover {
+  border-color: var(--color-primary);
+  background-color: hsl(142, 70%, 98%);
+  transform: translateX(5px);
+}
+
+body.high-contrast .menu-item:hover {
+  background-color: #121212;
+  border-color: #ffff00;
+}
+
+.menu-item.active {
+  border-color: var(--color-primary);
+  background-color: hsl(142, 70%, 95%);
+}
+
+.menu-item-icon {
+  font-size: 2rem;
+}
+
+/* Transaction Inputs */
+.tx-fields-container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.tx-input-card {
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  padding: 25px;
+}
+
+.input-icon-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon-prefix {
+  position: absolute;
+  left: 20px;
+  font-size: 1.8rem;
+  color: var(--color-text-secondary);
+}
+
+.input-tx {
+  padding-left: 55px; /* Offset for icon */
+}
+
+/* Verification Summary Panel */
+.verification-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  padding: 30px;
+  margin-bottom: 30px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-bottom: 1.5px solid var(--color-border);
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+.summary-label {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.summary-value {
+  font-weight: 700;
+}
+
+/* Privacy Masking for values */
+.private-masked {
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.privacy-note {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  font-style: italic;
+  margin-top: 5px;
+}
+
+.action-row {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+@media (min-width: 600px) {
+  .action-row {
+    flex-direction: row;
+  }
+  .action-row .btn {
+    flex: 1;
+  }
+}

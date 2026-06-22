@@ -1,0 +1,79 @@
+/* Co-Navigation Overlay Styles */
+
+/* Spotlight mask wrapper */
+.co-nav-spotlight-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9990; /* Right below the agent cursor */
+  pointer-events: none; /* Allows clicks to go through to standard buttons */
+  background-color: rgba(0, 0, 0, 0); /* Transition target */
+  transition: background-color 0.4s ease;
+}
+
+.co-nav-spotlight-overlay.active {
+  background-color: rgba(15, 23, 42, 0.65); /* Sleek backdrop shadow */
+}
+
+/* Simulated Pointer/Cursor from the assistant agent */
+.agent-pointer {
+  position: fixed;
+  width: 65px;
+  height: 65px;
+  z-index: 9999; /* Highest depth to remain visible */
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              top 0.8s cubic-bezier(0.25, 1, 0.5, 1), 
+              left 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.3));
+}
+
+.agent-pointer.active {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Finger pointing helper icon design */
+.pointer-finger {
+  font-size: 3.5rem;
+  animation: finger-bounce 1s infinite alternate ease-in-out;
+}
+
+@keyframes finger-bounce {
+  0% { transform: translateY(0) rotate(-15deg); }
+  100% { transform: translateY(-10px) rotate(-15deg); }
+}
+
+/* Highlight border around focused element */
+.co-nav-highlight {
+  position: absolute;
+  border: 4px solid var(--color-ia);
+  border-radius: var(--border-radius-md);
+  box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.65), 0 0 25px var(--color-ia);
+  pointer-events: none;
+  z-index: 9989;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.co-nav-highlight.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Pulse hint on buttons */
+@keyframes button-pulse-hint {
+  0% { box-shadow: 0 0 0 0 var(--color-ia-glow); }
+  70% { box-shadow: 0 0 0 15px rgba(138, 43, 226, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(138, 43, 226, 0); }
+}
+
+.btn-ia-target {
+  animation: button-pulse-hint 2s infinite;
+}

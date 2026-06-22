@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vínculo Seguro — Asistente Bancario para Personas Mayores</title>
+  
+  <!-- CSS Layout Sheets -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components/welcome.css">
+  <link rel="stylesheet" href="css/components/auth.css">
+  <link rel="stylesheet" href="css/components/face-scan.css">
+  <link rel="stylesheet" href="css/components/traditional-login.css">
+  <link rel="stylesheet" href="css/components/assistant.css">
+  <link rel="stylesheet" href="css/components/co-nav.css">
+  <link rel="stylesheet" href="css/components/transaction.css">
+  <link rel="stylesheet" href="css/components/success.css">
+</head>
+<body>
+
+  <div id="app-container">
+    
+    <!-- Accessibility / Top Navigation Header -->
+    <header class="app-header">
+      <div class="brand">
+        <h1 class="brand-logo" id="logo-title">Vínculo<span>Seguro</span></h1>
+        <div class="brand-badge" id="badge-privacy" aria-label="Sello de privacidad garantizada">
+          🛡️ Privacidad Certificada
+        </div>
+      </div>
+      
+      <!-- Live user profile info showing balance and avatar -->
+      <div class="user-profile" id="header-user-badge" style="display: none; font-size: var(--font-size-base);">
+        <span class="user-avatar-small" id="header-user-avatar">👴</span>
+        <span id="header-user-name">Usuario</span>
+      </div>
+
+      <div class="accessibility-controls">
+        <button class="btn-control" id="btn-voice-subtitle" title="Mostrar/Ocultar textos de la asistente" aria-label="Mostrar u ocultar textos del asistente">💬</button>
+        <button class="btn-control active" id="btn-accessibility-voice" title="Activar/Desactivar voz de ayuda" aria-label="Activar o desactivar voz de ayuda">🔊</button>
+        <button class="btn-control" id="btn-accessibility-contrast" title="Modo alto contraste (Colores legibles)" aria-label="Activar alto contraste">🌓</button>
+      </div>
+    </header>
+
+    <!-- PANTALLA 1: BIENVENIDA / SELECTOR DE ASISTENCIA -->
+    <section id="screen-welcome" class="screen active">
+      <div class="welcome-container">
+        <h2 class="welcome-title">¿Cómo puedo continuar hoy?</h2>
+        <p class="welcome-subtitle">Elija el tipo de ayuda que prefiera para realizar sus tareas bancarias con tranquilidad.</p>
+        
+        <div class="options-grid">
+          <!-- Option A: Guided IA Assistant -->
+          <div class="option-card ia-card" id="card-ia">
+            <div class="option-icon">💜</div>
+            <h3 class="option-title">Guía de IA (Asistente)</h3>
+            <p class="option-description">Nuestra inteligencia artificial le guiará paso a paso, con voz tranquila, y señalándole el camino en pantalla.</p>
+            <button class="btn btn-ia" id="btn-start-ia" aria-label="Comenzar con el asistente virtual">Comenzar con IA</button>
+          </div>
+          
+          <!-- Option B: Guided Live Human -->
+          <div class="option-card assisted-card" id="card-assisted">
+            <div class="option-icon">📞</div>
+            <h3 class="option-title">Ayuda Web (Asistida)</h3>
+            <p class="option-description">Conéctese en vivo mediante una llamada directa con un asistente humano de su banco para recibir ayuda en tiempo real.</p>
+            <button class="btn btn-outline" id="btn-call-now" aria-label="Llamar a un asesor ahora">Llamar Ahora</button>
+          </div>
+        </div>
+        
+        <div class="safety-badge" id="badge-dignidad">
+          ✓ Privacidad y Dignidad Certificadas
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: SELECCIÓN DE MÉTODO DE AUTENTICACIÓN -->
+    <section id="screen-auth-choice" class="screen">
+      <div class="auth-container">
+        <div class="auth-header">
+          <h2 class="auth-title">Ingreso Seguro</h2>
+          <p class="auth-subtitle">Por su seguridad, necesitamos saber quién es usted antes de operar.</p>
+        </div>
+
+        <div class="auth-split">
+          <!-- Biometric Face login -->
+          <div class="face-scan-box">
+            <div class="badge-ia-active" id="badge-ia-active">IA Activa</div>
+            <h3 class="biometric-title">Registro Con Rostro</h3>
+            <p class="biometric-desc">Saque una foto al rostro para comenzar</p>
+            
+            <div class="face-oval-container" id="face-oval-container">
+              <video class="camera-stream" id="video-stream" autoplay playsinline style="display: none;"></video>
+              <div class="simulated-face" id="face-placeholder">👵</div>
+              <div class="scan-line"></div>
+              
+              <!-- Silhouette outline svg wrapper -->
+              <svg class="face-silhouette-svg" viewBox="0 0 100 100">
+                <path d="M 50 15 C 32 15, 30 45, 30 60 C 30 75, 40 85, 50 85 C 60 85, 70 75, 70 60 C 70 45, 68 15, 50 15 Z" />
+                <path d="M 30 80 Q 20 85, 10 95 L 90 95 Q 80 85, 70 80" />
+              </svg>
+            </div>
+
+            <!-- Progress simulation bars -->
+            <div class="scan-progress-container">
+              <div class="scan-progress-bar">
+                <div class="scan-progress-fill"></div>
+              </div>
+              <span class="scan-progress-text">Iniciando...</span>
+            </div>
+
+            <div class="biometric-actions">
+              <button class="btn btn-primary" id="btn-start-scan" aria-label="Iniciar escaneo facial">Comenzar Escaneo</button>
+              <button class="btn btn-secondary" id="btn-choice-trad" aria-label="Usar otro método tradicional de ingreso">Usa otro método de ingreso</button>
+            </div>
+          </div>
+
+          <!-- Quick Support Panel -->
+          <div class="support-sidebar">
+            <div class="support-box">
+              <div class="support-icon">❓</div>
+              <h3 class="support-title">¿Necesitas ayuda?</h3>
+              <p class="support-desc">Estamos aquí para guiarle paso a paso si se siente bloqueado.</p>
+              <button class="btn btn-primary" id="btn-call-support" aria-label="Llamar a soporte técnico">Llamar Soporte</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: LOGIN TRADICIONAL (PIN) -->
+    <section id="screen-auth-traditional" class="screen">
+      <div class="auth-container" style="max-width: 600px;">
+        <div class="auth-header">
+          <h2 class="auth-title">Ingreso Clásico</h2>
+          <p class="auth-subtitle">Use su número de usuario y PIN para ingresar de forma manual.</p>
+        </div>
+
+        <div class="login-form-box">
+          
+          <div class="login-error-message" id="login-error">
+            <span>❌</span> Volvamos a intentarlo juntos.
+          </div>
+
+          <!-- User input -->
+          <div class="form-group" id="user-input-group">
+            <label class="form-label" for="input-user-id">
+              👤 Número de celular:
+            </label>
+            <input type="tel" class="input-large" id="input-user-id" placeholder="Ej: 317 589 2208" readonly aria-label="Número de usuario">
+          </div>
+
+          <!-- PIN input displaying masked dots -->
+          <div class="form-group" id="pin-input-group">
+            <label class="form-label">
+              🔒 Ingrese su PIN de seguridad:
+            </label>
+            <div class="input-large" id="input-pin-container" style="display: flex; align-items: center; justify-content: center; cursor: pointer;" aria-label="Ingresar PIN de 4 dígitos">
+              <div class="pin-display-container">
+                <div class="pin-dot"></div>
+                <div class="pin-dot"></div>
+                <div class="pin-dot"></div>
+                <div class="pin-dot"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Large visual custom keypad -->
+          <div class="keypad">
+            <button class="keypad-btn" data-val="1">1</button>
+            <button class="keypad-btn" data-val="2">2</button>
+            <button class="keypad-btn" data-val="3">3</button>
+            <button class="keypad-btn" data-val="4">4</button>
+            <button class="keypad-btn" data-val="5">5</button>
+            <button class="keypad-btn" data-val="6">6</button>
+            <button class="keypad-btn" data-val="7">7</button>
+            <button class="keypad-btn" data-val="8">8</button>
+            <button class="keypad-btn" data-val="9">9</button>
+            <button class="keypad-btn action-btn" data-val="clear" aria-label="Borrar todo">C</button>
+            <button class="keypad-btn" data-val="0">0</button>
+            <button class="keypad-btn action-btn" data-val="backspace" aria-label="Borrar último número">⌫</button>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 10px;">
+            <button class="btn btn-primary" id="btn-login-submit" aria-label="Iniciar sesión con los datos ingresados">Entrar</button>
+            <button class="btn btn-outline" id="btn-back-traditional" aria-label="Regresar a opciones de ingreso">Atrás</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 4: SOPORTE TELEFÓNICO (SIMULACIÓN DE LLAMADA) -->
+    <section id="screen-auth-support" class="screen">
+      <div class="support-call-container">
+        <div class="agent-avatar-ring">🧑‍💼</div>
+        <h2 class="welcome-title">Llamada en curso</h2>
+        <p class="welcome-subtitle">Conectado con: <strong>Asistente Vínculo Seguro</strong></p>
+        
+        <div class="call-timer" id="support-timer">00:00</div>
+        
+        <p class="option-description">
+          "Buenas tardes, soy el asesor del banco. No se preocupe, le guiaré a resolver su operación. Mantenga la pantalla encendida."
+        </p>
+
+        <button class="btn btn-secondary" id="btn-end-call" aria-label="Finalizar llamada de ayuda">Colgar Llamada</button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 5: DASHBOARD + FLUJO TRANSACCIÓN -->
+    <section id="screen-dashboard" class="screen">
+      <!-- User banking detail card -->
+      <div class="user-banner">
+        <div class="user-profile">
+          <span class="user-avatar-small">👴</span>
+          <div>
+            <div style="font-size: var(--font-size-sm); color: var(--color-text-secondary); font-weight: 500;">Mi Banco</div>
+            <div id="dashboard-greeting" style="font-size: var(--font-size-md);">Buenas tardes, Don Carlos</div>
+          </div>
+        </div>
+        
+        <div class="user-balance">
+          <div class="balance-label">Saldo disponible en cuenta</div>
+          <div class="balance-amount" id="dashboard-balance">$ 850.000</div>
+        </div>
+      </div>
+
+      <!-- ESCENARIO STEP 0: SELECCIONAR TIPO DE TRANSACCION -->
+      <div class="tx-step-panel" id="tx-step-0">
+        <h3 class="step-header">¿Qué tipo de transacción desea hacer?</h3>
+        <div class="transaction-menu" id="tx-type-list">
+          <div class="menu-item" data-type="retirar">
+            <span>💸 Retirar dinero</span>
+            <span class="menu-item-icon">➔</span>
+          </div>
+          <div class="menu-item" data-type="consignar">
+            <span>📥 Consignar</span>
+            <span class="menu-item-icon">➔</span>
+          </div>
+          <div class="menu-item" data-type="enviar">
+            <span>➡️ Enviar dinero</span>
+            <span class="menu-item-icon">➔</span>
+          </div>
+          <div class="menu-item" data-type="pedir">
+            <span>❓ Pedir dinero</span>
+            <span class="menu-item-icon">➔</span>
+          </div>
+          <div class="menu-item" data-type="recargar">
+            <span>📱 Recargar celular</span>
+            <span class="menu-item-icon">➔</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ESCENARIO STEP 1: COMPLETAR FORMULARIO DE ENVIO -->
+      <div class="tx-step-panel" id="tx-step-1" style="display: none;">
+        <h3 class="step-header">Paso 1: Llenar datos</h3>
+        
+        <div class="tx-fields-container">
+          <!-- Account input card -->
+          <div class="tx-input-card" id="card-tx-account">
+            <label class="form-label" for="input-tx-account">
+              👤 ¿A qué cuenta envías el dinero?
+            </label>
+            <div class="input-icon-group">
+              <span class="input-icon-prefix">💳</span>
+              <input type="tel" class="input-large input-tx" id="input-tx-account" placeholder="Ej: 4093 5769 1140" aria-label="Número de cuenta de destino">
+            </div>
+          </div>
+
+          <!-- Amount input card -->
+          <div class="tx-input-card" id="card-tx-amount">
+            <label class="form-label" for="input-tx-amount">
+              💵 ¿Cuánto Mandarás?
+            </label>
+            <div class="input-icon-group">
+              <span class="input-icon-prefix">$</span>
+              <input type="tel" class="input-large input-tx" id="input-tx-amount" placeholder="Ej: 100.000" aria-label="Monto de envío en pesos">
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" id="btn-tx-step1-next" aria-label="Continuar al paso de verificación">Continuar</button>
+          <button class="btn btn-outline" id="btn-tx-step1-back" aria-label="Regresar a selección de transacciones">Atrás</button>
+        </div>
+      </div>
+
+      <!-- ESCENARIO STEP 2: VERIFICACIÓN VOCAL Y TEXTO -->
+      <div class="tx-step-panel" id="tx-step-2" style="display: none;">
+        <h3 class="step-header">Paso 2: Validar datos</h3>
+        
+        <div class="verification-summary">
+          <div class="summary-row">
+            <span class="summary-label">Cuenta Destino:</span>
+            <span class="summary-value" id="verify-account-display">4093 5769 1140</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Monto a Enviar:</span>
+            <span class="summary-value" id="verify-amount-display" style="color: var(--color-primary); font-size: var(--font-size-md);">$ 100.000</span>
+          </div>
+        </div>
+
+        <p class="option-description" style="text-align: center; margin-bottom: 30px; font-weight: 600;">
+          ¿Todo se ve bien. Continuamos?
+        </p>
+
+        <div class="action-row">
+          <button class="btn btn-primary" id="btn-tx-step2-next" aria-label="Confirmar que los datos son correctos">Sí, continuar</button>
+          <button class="btn btn-outline" id="btn-tx-step2-back" aria-label="Cambiar datos de envío">Cambiar datos</button>
+        </div>
+      </div>
+
+      <!-- ESCENARIO STEP 3: SEGURIDAD Y PRIVACIDAD -->
+      <div class="tx-step-panel" id="tx-step-3" style="display: none;">
+        <h3 class="step-header">Paso 3: Confirmación de envío</h3>
+        
+        <div class="verification-summary">
+          <div class="summary-row">
+            <span class="summary-label">Enviar a:</span>
+            <span class="summary-value" id="confirm-recipient-display">Fantasma Ruiz</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Cuenta:</span>
+            <span class="summary-value" id="confirm-account-display">4093 5769 1140</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Importe:</span>
+            <div>
+              <span class="summary-value private-masked" id="confirm-masked-amount">● ● ● ● ● ●</span>
+              <div class="privacy-note">(solo visible para usted)</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-bottom: 25px;">
+          <button class="btn btn-outline" id="toggle-amount-visibility" style="min-height: 48px; padding: 6px 20px; font-size: var(--font-size-sm);" aria-label="Ver el monto real ocultado">👁️ Ver monto</button>
+        </div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" id="btn-tx-step3-confirm" aria-label="Confirmar y transferir el dinero permanentemente">Confirmar envío</button>
+          <button class="btn btn-secondary" id="btn-tx-step3-back" aria-label="Cancelar envío y modificar datos">Cambiar datos</button>
+        </div>
+      </div>
+
+      <!-- ESCENARIO STEP 4: EXITO Y CONFIRMACIÓN -->
+      <div class="tx-step-panel" id="tx-step-4" style="display: none;">
+        <div class="success-container">
+          <div class="success-icon-wrapper" id="success-check">✓</div>
+          <h2 class="success-title">Dinero Enviado Correctamente</h2>
+          
+          <div class="success-details">
+            <div class="success-details-row">
+              <span class="summary-label">Monto enviado:</span>
+              <span class="summary-value" id="success-amount-display">$ 100.000</span>
+            </div>
+            <div class="success-details-row">
+              <span class="summary-label">Para:</span>
+              <span class="summary-value" id="success-recipient-display">Fantasma Ruiz</span>
+            </div>
+          </div>
+
+          <div class="success-farewell">
+            <span>👴</span>
+            <span id="farewell-message">Todo perfecto un placer ayudar</span>
+          </div>
+
+          <button class="btn btn-primary success-actions" id="btn-tx-success-finish" aria-label="Finalizar y volver a la pantalla de inicio">Listo</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Persistent Assistant Speech Bubble Footer -->
+    <div class="assistant-bubble-container" id="assistant-bubble-container">
+      <div class="assistant-avatar" id="assistant-avatar">💜</div>
+      <div class="assistant-content">
+        <div class="assistant-name">Asistente Virtual</div>
+        <p class="assistant-text" id="assistant-speech-text">Cargando...</p>
+        
+        <div class="assistant-voice-controls">
+          <button class="voice-btn" id="btn-voice-pause" aria-label="Pausar o reanudar voz del asistente">⏸️ Pausar Voz</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- JavaScript module scripts entry -->
+  <script type="module" src="js/main.js"></script>
+
+</body>
+</html>

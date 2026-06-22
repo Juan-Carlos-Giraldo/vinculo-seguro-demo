@@ -1,0 +1,21 @@
+{
+  "usuario": {
+    "id": "demo-001",
+    "nombre": "Don Carlos",
+    "apellido": "Ramírez",
+    "edad": 72,
+    "banco": "BancoSeguro Demo",
+    "cuenta": "4093 5769 1140",
+    "saldo": 850000,
+    "pin_valido": "1234",
+    "avatar": "👴"
+  },
+  "destinatarios": [
+    {
+      "id": "dest-001",
+      "nombre": "Fantasma Ruiz",
+      "cuenta": "1234 5678 9012",
+      "banco": "BancoColombia Demo"
+    }
+  ]
+}

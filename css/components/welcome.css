@@ -1,0 +1,121 @@
+/* Welcome Screen Styles */
+.welcome-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 0;
+}
+
+.welcome-title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: var(--color-text-main);
+}
+
+.welcome-subtitle {
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  margin-bottom: 45px;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+@media (min-width: 650px) {
+  .options-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.option-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 30px;
+  border-radius: var(--border-radius-lg);
+  border: 3px solid var(--color-border);
+  background-color: var(--color-surface);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  min-height: 380px;
+}
+
+.option-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.option-card.ia-card {
+  border-color: var(--color-ia-glow);
+  box-shadow: 0 4px 20px rgba(138, 43, 226, 0.05);
+}
+
+.option-card.ia-card:hover {
+  border-color: var(--color-ia);
+  box-shadow: 0 10px 30px var(--color-ia-glow);
+}
+
+.option-icon {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: var(--color-bg);
+  border-radius: 50%;
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ia-card .option-icon {
+  background-color: var(--color-ia-light);
+  color: var(--color-ia);
+}
+
+.assisted-card .option-icon {
+  background-color: hsl(42, 100%, 95%);
+  color: hsl(42, 100%, 45%);
+}
+
+.option-title {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.option-description {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  margin-bottom: 30px;
+  flex-grow: 1;
+}
+
+.safety-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 10px 24px;
+  background-color: hsl(142, 70%, 95%);
+  border: 1.5px solid var(--color-primary);
+  border-radius: 50px;
+  font-weight: 600;
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+}
+
+body.high-contrast .safety-badge {
+  background-color: #000;
+  color: #fff;
+  border-color: #fff;
+}
